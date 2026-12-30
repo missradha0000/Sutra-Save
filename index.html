@@ -1166,7 +1166,7 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#home" class="brand-link" data-route="home" aria-label="Sutra Save Home">
+        <a href="#download" class="brand-link" data-route="download" aria-label="Sutra Save Download">
           <svg width="38" height="38" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="sutra-green-hdr" x1="22" y1="26" x2="90" y2="102" gradientUnits="userSpaceOnUse">
@@ -1191,7 +1191,7 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
-          <a href="#home" class="nav-link is-active" data-route="home" aria-current="page">Download</a>
+          <a href="#download" class="nav-link is-active" data-route="download" aria-current="page">Download</a>
           <a href="#privacy" class="nav-link" data-route="privacy">Privacy Policy</a>
           <a href="#terms" class="nav-link" data-route="terms">Terms &amp; Conditions</a>
           <a href="#contact" class="nav-link" data-route="contact">Contact Us</a>
@@ -1223,7 +1223,7 @@
 
       <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
         <ul class="mobile-nav-list">
-          <li><a href="#home" class="mobile-nav-link is-active" data-route="home" aria-current="page">Download</a></li>
+          <li><a href="#download" class="mobile-nav-link is-active" data-route="download" aria-current="page">Download</a></li>
           <li><a href="#privacy" class="mobile-nav-link" data-route="privacy">Privacy Policy</a></li>
           <li><a href="#terms" class="mobile-nav-link" data-route="terms">Terms &amp; Conditions</a></li>
           <li><a href="#contact" class="mobile-nav-link" data-route="contact">Contact Us</a></li>
@@ -1234,8 +1234,8 @@
 
     <main class="site-main">
       <div class="container">
-        <!-- Page 1: Home -->
-        <section id="view-home" class="page-view is-active" aria-labelledby="hero-heading">
+        <!-- Page 1: Download -->
+        <section id="view-download" class="page-view is-active" aria-labelledby="hero-heading">
           <div class="hero">
             <div class="hero-emblem">
               <svg width="104" height="104" viewBox="0 0 120 120" fill="none" role="img" aria-label="Sutra Save Logo">
@@ -1689,7 +1689,7 @@
       <div class="container">
         <div class="footer-top">
           <div class="footer-brand">
-            <a href="#home" class="footer-brand-link" data-route="home" aria-label="Sutra Save Home">
+            <a href="#download" class="footer-brand-link" data-route="download" aria-label="Sutra Save Download">
               <svg width="28" height="28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                 <defs>
                   <linearGradient id="sutra-green-ftr" x1="22" y1="26" x2="90" y2="102" gradientUnits="userSpaceOnUse">
@@ -1715,7 +1715,7 @@
             <p class="footer-tagline">Private HD Status Saver &amp; On-Device Utility</p>
           </div>
           <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="#home" class="footer-link is-active" data-route="home">Download</a>
+            <a href="#download" class="footer-link is-active" data-route="download">Download</a>
             <a href="#privacy" class="footer-link" data-route="privacy">Privacy Policy</a>
             <a href="#terms" class="footer-link" data-route="terms">Terms &amp; Conditions</a>
             <a href="#contact" class="footer-link" data-route="contact">Contact Us</a>
@@ -1732,14 +1732,14 @@
       //<![CDATA[
       (function () {
         var VALID_ROUTES = {
-          home: 'view-home',
+          download: 'view-download',
           privacy: 'view-privacy',
           terms: 'view-terms',
           contact: 'view-contact'
         };
 
         var PAGE_TITLES = {
-          home: 'Sutra Save — Private HD Status Saver & Utility App',
+          download: 'Sutra Save — Private HD Status Saver & Utility App',
           privacy: 'Privacy Policy — Sutra Save',
           terms: 'Terms & Conditions — Sutra Save',
           contact: 'Contact Us — Sutra Save'
@@ -1787,11 +1787,14 @@
 
         function normalizeRoute(rawHash) {
           var cleaned = (rawHash || '').replace(/^#/, '').toLowerCase();
-          return VALID_ROUTES[cleaned] ? cleaned : 'home';
+          if (cleaned === 'home') {
+            return 'download';
+          }
+          return VALID_ROUTES[cleaned] ? cleaned : 'download';
         }
 
         function switchRoute(route, options) {
-          var targetRoute = VALID_ROUTES[route] ? route : 'home';
+          var targetRoute = VALID_ROUTES[route] ? route : 'download';
           var opts = options || {};
 
           var viewIds = Object.keys(VALID_ROUTES);
@@ -1824,7 +1827,7 @@
             }
           }
 
-          document.title = PAGE_TITLES[targetRoute] || PAGE_TITLES.home;
+          document.title = PAGE_TITLES[targetRoute] || PAGE_TITLES.download;
 
           if (opts.updateHash !== false) {
             var desiredHash = '#' + targetRoute;
@@ -2035,9 +2038,11 @@
         }
 
         var initialRoute = normalizeRoute(window.location.hash);
-        if (!window.location.hash) {
+        if (!window.location.hash || window.location.hash.toLowerCase() === '#home') {
           if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, '', '#home');
+            window.history.replaceState(null, '', '#download');
+          } else {
+            window.location.hash = '#download';
           }
         }
         switchRoute(initialRoute, { updateHash: false, scrollTop: false });
