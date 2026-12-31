@@ -1744,6 +1744,55 @@
         font-weight: 600;
       }
 
+      .footer-share-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 4px 12px;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-pill);
+        background-color: var(--bg-cream);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--emerald);
+        white-space: nowrap;
+        transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+      }
+
+      .footer-share-btn:hover {
+        background-color: var(--emerald-soft);
+        border-color: var(--emerald);
+      }
+
+      .share-toast {
+        position: fixed;
+        left: 50%;
+        bottom: 84px;
+        z-index: 1100;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        max-width: calc(100vw - 32px);
+        padding: 12px 18px;
+        border-radius: 999px;
+        background-color: #1B5E3A;
+        color: #FFFFFF;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.3;
+        box-shadow: 0 10px 28px rgba(27, 94, 58, 0.28);
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 14px);
+        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+      }
+
+      .share-toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
       .footer-bottom {
         display: flex;
         flex-direction: column;
@@ -1893,6 +1942,16 @@
             <div class="hero-actions">
               <a href="https://github.com/missradha0000/Sutra-Save/releases/download/v1.0/SutraSave-v1.0.3.apk" download="SutraSave-v1.0.3.apk" class="btn btn-primary">Download</a>
               <a href="/privacy" class="btn btn-secondary" data-route="privacy">Privacy Policy</a>
+              <button type="button" class="btn btn-secondary js-share-btn" aria-label="Share Sutra Save website">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+                <span>Share Website</span>
+              </button>
             </div>
           </div>
 
@@ -2310,8 +2369,9 @@
                 <h2>2. In-App Promotional Banners vs. Website Ad Networks</h2>
                 <ul class="doc-list">
                   <li><em>Inside the Sutra Save App (Up to 10 Curated Banner Slots, Zero Trackers):</em> The Android app contains zero third-party ad SDKs or user-tracking libraries. However, to keep the app 100% free, the app&apos;s Home screen features up to 10 manually curated promotional or sponsored banner slots (such as &#8220;Advertise With Us&#8221; or partner announcements). These in-app banners do not track users or collect personal data, and we strictly prohibit adult, gambling, or harmful banners inside the app. Businesses or creators interested in direct banner promotion inside the app can reach out via our <a href="/contact" class="doc-inline-link" data-route="contact">Contact Us</a> page.</li>
-                  <li><em>On Our Official Website (Adsterra, Monetag &amp; Google Analytics — No Google AdSense):</em> Our official website (<code class="doc-code">sutrasave.vercel.app</code>) does not use Google AdSense. Instead, we use Google Analytics (for anonymous traffic statistics) and display third-party advertisements served by Adsterra and Monetag to cover server and maintenance costs.</li>
-                  <li><em>Third-Party Ad Disclaimer &amp; User Discretion:</em> Although we disable adult/erotic categories in our ad settings, website ads are served automatically by external ad networks. Sutra Save does not control or endorse external visuals or links shown in third-party ads, and responsibility for third-party ad content rests solely with the respective ad networks. Visitors must exercise their own discretion before clicking on external advertisements.</li>
+                  <li><em>Keeping the App 100% Ad-Free:</em> We display automated third-party advertisements on this website (<code class="doc-code">sutrasave.vercel.app</code>, via Adsterra and Monetag, and do not use Google AdSense; we use Google Analytics for anonymous traffic statistics) solely to cover server and maintenance costs so that our Android app (Sutra Save) remains 100% ad-free and completely free for all users.</li>
+                  <li><em>Full Responsibility of Third-Party Ad Networks (All Categories):</em> All external banners and pop-ups on this website are served automatically by third-party advertising networks. Sutra Save Team does not select, endorse, support, or verify any third-party ad content—whether related to gaming, betting, trading, adult/suggestive creatives, or any other external offers. Responsibility for the content and legality of such ads rests solely with the respective advertising company.</li>
+                  <li><em>User Discretion &amp; Local Laws:</em> Visitors are advised to exercise their own judgment and strictly follow the local laws and regulations of their respective country or region (including India) before clicking on any third-party advertisement.</li>
                 </ul>
               </div>
 
@@ -2456,7 +2516,11 @@
 
               <div class="doc-section">
                 <h2>7. External Website Ads &amp; User Discretion</h2>
-                <p>Users acknowledge that external advertisements displayed on <code class="doc-code">sutrasave.vercel.app</code> via Adsterra and Monetag are third-party services. Clicking external ad links is strictly at the user&apos;s own discretion and risk, and Sutra Save is not responsible or liable for any third-party websites, applications, products, or offers.</p>
+                <ul class="doc-list">
+                  <li><em>Keeping the App 100% Ad-Free:</em> We display automated third-party advertisements on this website (<code class="doc-code">sutrasave.vercel.app</code>, via Adsterra and Monetag) solely to cover server and maintenance costs so that our Android app (Sutra Save) remains 100% ad-free and completely free for all users.</li>
+                  <li><em>Full Responsibility of Third-Party Ad Networks (All Categories):</em> All external banners and pop-ups on this website are served automatically by third-party advertising networks. Sutra Save Team does not select, endorse, support, or verify any third-party ad content—whether related to gaming, betting, trading, adult/suggestive creatives, or any other external offers. Responsibility for the content and legality of such ads rests solely with the respective advertising company.</li>
+                  <li><em>User Discretion &amp; Local Laws:</em> Visitors are advised to exercise their own judgment and strictly follow the local laws and regulations of their respective country or region (including India) before clicking on any third-party advertisement. Clicking external ad links is strictly at the user&apos;s own discretion and risk, and Sutra Save Team is not liable for third-party websites, apps, or offers.</li>
+                </ul>
               </div>
 
               <div class="doc-section">
@@ -2601,6 +2665,16 @@
             <a href="/privacy" class="footer-link" data-route="privacy">Privacy Policy</a>
             <a href="/terms" class="footer-link" data-route="terms">Terms &amp; Conditions</a>
             <a href="/contact" class="footer-link" data-route="contact">Contact Us</a>
+            <button type="button" class="footer-share-btn js-share-btn" aria-label="Share Sutra Save website">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+              <span>Share Website</span>
+            </button>
           </nav>
         </div>
         <div class="footer-bottom">
@@ -3197,6 +3271,68 @@
           }
         });
 
+        // Share Website (Native Share API with Clipboard + Toast Fallback)
+        var SHARE_URL = 'https://sutrasave.vercel.app';
+        var SHARE_TEXT = 'Download Sutra Save \u2014 Fast & 100% Ads-Free Status Saver App: https://sutrasave.vercel.app';
+        var shareButtons = document.querySelectorAll('.js-share-btn');
+        var shareToast = document.getElementById('shareToast');
+        var shareToastTimer = null;
+
+        function showShareToast() {
+          if (!shareToast) {
+            return;
+          }
+          shareToast.classList.add('is-visible');
+          if (shareToastTimer) {
+            window.clearTimeout(shareToastTimer);
+          }
+          shareToastTimer = window.setTimeout(function () {
+            shareToast.classList.remove('is-visible');
+          }, 3200);
+        }
+
+        function copyWebsiteLinkFallback() {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_URL).then(showShareToast).catch(function () {
+              legacyCopyText(SHARE_URL);
+            });
+          } else {
+            legacyCopyText(SHARE_URL);
+          }
+        }
+
+        function legacyCopyText(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', 'readonly');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+          } catch (err) {}
+          document.body.removeChild(ta);
+          showShareToast();
+        }
+
+        for (var si = 0; si < shareButtons.length; si++) {
+          shareButtons[si].addEventListener('click', function () {
+            if (navigator.share) {
+              navigator.share({
+                title: 'Sutra Save',
+                text: SHARE_TEXT
+              }).catch(function (err) {
+                if (!err || err.name !== 'AbortError') {
+                  copyWebsiteLinkFallback();
+                }
+              });
+            } else {
+              copyWebsiteLinkFallback();
+            }
+          });
+        }
+
         switchRoute(initialRoute, {
           updateUrl: false,
           scrollTop: false,
@@ -3205,6 +3341,14 @@
       })();
       //]]>
     </script>
+
+    <!-- Share Toast Notification -->
+    <div id="shareToast" class="share-toast" role="status" aria-live="polite">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+      <span>Website link copied! Share with your friends.</span>
+    </div>
 
     <!-- Screenshot Lightbox Modal -->
     <div id="showcaseLightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="App screenshot preview">
