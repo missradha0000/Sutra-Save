@@ -1515,7 +1515,7 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#download" class="brand-link" data-route="download" aria-label="Sutra Save Download">
+        <a href="/" class="brand-link" data-route="download" data-root="true" aria-label="Sutra Save Download">
           <svg width="38" height="38" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="sutra-green-hdr" x1="22" y1="26" x2="90" y2="102" gradientUnits="userSpaceOnUse">
@@ -1540,10 +1540,10 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
-          <a href="#download" class="nav-link is-active" data-route="download" aria-current="page">Download</a>
-          <a href="#privacy" class="nav-link" data-route="privacy">Privacy Policy</a>
-          <a href="#terms" class="nav-link" data-route="terms">Terms &amp; Conditions</a>
-          <a href="#contact" class="nav-link" data-route="contact">Contact Us</a>
+          <a href="/download" class="nav-link is-active" data-route="download" aria-current="page">Download</a>
+          <a href="/privacy" class="nav-link" data-route="privacy">Privacy Policy</a>
+          <a href="/terms" class="nav-link" data-route="terms">Terms &amp; Conditions</a>
+          <a href="/contact" class="nav-link" data-route="contact">Contact Us</a>
         </nav>
 
         <div class="header-actions">
@@ -1572,10 +1572,10 @@
 
       <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
         <ul class="mobile-nav-list">
-          <li><a href="#download" class="mobile-nav-link is-active" data-route="download" aria-current="page">Download</a></li>
-          <li><a href="#privacy" class="mobile-nav-link" data-route="privacy">Privacy Policy</a></li>
-          <li><a href="#terms" class="mobile-nav-link" data-route="terms">Terms &amp; Conditions</a></li>
-          <li><a href="#contact" class="mobile-nav-link" data-route="contact">Contact Us</a></li>
+          <li><a href="/download" class="mobile-nav-link is-active" data-route="download" aria-current="page">Download</a></li>
+          <li><a href="/privacy" class="mobile-nav-link" data-route="privacy">Privacy Policy</a></li>
+          <li><a href="/terms" class="mobile-nav-link" data-route="terms">Terms &amp; Conditions</a></li>
+          <li><a href="/contact" class="mobile-nav-link" data-route="contact">Contact Us</a></li>
         </ul>
         <a href="https://github.com/missradha0000/Sutra-Save/releases/download/v1.0/SutraSave-v1.0.3.apk" download="SutraSave-v1.0.3.apk" class="btn btn-primary mobile-drawer-cta">Download</a>
       </div>
@@ -1612,7 +1612,7 @@
             <p class="hero-subtitle">A clean, fast, and 100% private utility to save photo and video statuses in original HD quality, view last 7 days status history, and send direct messages—completely on your device.</p>
             <div class="hero-actions">
               <a href="https://github.com/missradha0000/Sutra-Save/releases/download/v1.0/SutraSave-v1.0.3.apk" download="SutraSave-v1.0.3.apk" class="btn btn-primary">Download</a>
-              <a href="#privacy" class="btn btn-secondary" data-route="privacy">Privacy Policy</a>
+              <a href="/privacy" class="btn btn-secondary" data-route="privacy">Privacy Policy</a>
             </div>
           </div>
 
@@ -2196,7 +2196,7 @@
       <div class="container">
         <div class="footer-top">
           <div class="footer-brand">
-            <a href="#download" class="footer-brand-link" data-route="download" aria-label="Sutra Save Download">
+            <a href="/" class="footer-brand-link" data-route="download" data-root="true" aria-label="Sutra Save Download">
               <svg width="28" height="28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                 <defs>
                   <linearGradient id="sutra-green-ftr" x1="22" y1="26" x2="90" y2="102" gradientUnits="userSpaceOnUse">
@@ -2222,10 +2222,10 @@
             <p class="footer-tagline">Private HD Status Saver &amp; On-Device Utility</p>
           </div>
           <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="#download" class="footer-link is-active" data-route="download">Download</a>
-            <a href="#privacy" class="footer-link" data-route="privacy">Privacy Policy</a>
-            <a href="#terms" class="footer-link" data-route="terms">Terms &amp; Conditions</a>
-            <a href="#contact" class="footer-link" data-route="contact">Contact Us</a>
+            <a href="/download" class="footer-link is-active" data-route="download">Download</a>
+            <a href="/privacy" class="footer-link" data-route="privacy">Privacy Policy</a>
+            <a href="/terms" class="footer-link" data-route="terms">Terms &amp; Conditions</a>
+            <a href="/contact" class="footer-link" data-route="contact">Contact Us</a>
           </nav>
         </div>
         <div class="footer-bottom">
@@ -2299,7 +2299,23 @@
           }
         }
 
-        function normalizeRoute(rawHash) {
+        var ROUTE_PATHS = {
+          download: '/download',
+          privacy: '/privacy',
+          terms: '/terms',
+          contact: '/contact'
+        };
+
+        var SITE_ORIGIN = 'https://sutrasave.vercel.app';
+
+        function normalizeRoute(rawHash, rawPath) {
+          var pathPart = (rawPath || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+          if (pathPart === 'home') {
+            return 'download';
+          }
+          if (VALID_ROUTES[pathPart]) {
+            return pathPart;
+          }
           var cleaned = (rawHash || '').replace(/^#/, '').toLowerCase();
           if (cleaned === 'home') {
             return 'download';
@@ -2343,6 +2359,8 @@
 
           var nextTitle = PAGE_TITLES[targetRoute] || PAGE_TITLES.download;
           var nextDesc = PAGE_DESCRIPTIONS[targetRoute] || PAGE_DESCRIPTIONS.download;
+          var targetPath = opts.targetPath || (targetRoute === 'download' && window.location.pathname === '/' && opts.updateUrl === false ? '/' : ROUTE_PATHS[targetRoute]);
+          var canonicalUrl = SITE_ORIGIN + (targetPath || '/');
           document.title = nextTitle;
 
           var metaDesc = document.querySelector('meta[name="description"]');
@@ -2357,6 +2375,14 @@
           if (ogDesc) {
             ogDesc.setAttribute('content', nextDesc);
           }
+          var ogUrl = document.querySelector('meta[property="og:url"]');
+          if (ogUrl) {
+            ogUrl.setAttribute('content', canonicalUrl);
+          }
+          var canonicalLink = document.querySelector('link[rel="canonical"]');
+          if (canonicalLink) {
+            canonicalLink.setAttribute('href', canonicalUrl);
+          }
           var twTitle = document.querySelector('meta[name="twitter:title"]');
           if (twTitle) {
             twTitle.setAttribute('content', nextTitle);
@@ -2366,12 +2392,14 @@
             twDesc.setAttribute('content', nextDesc);
           }
 
-          if (opts.updateHash !== false) {
-            var desiredHash = '#' + targetRoute;
-            if (window.location.hash !== desiredHash) {
-              if (window.history && window.history.pushState) {
-                window.history.pushState(null, '', desiredHash);
-              } else {
+          if (opts.updateUrl !== false) {
+            if (window.location.protocol !== 'file:' && window.history && window.history.pushState) {
+              if (window.location.pathname !== targetPath || window.location.hash) {
+                window.history.pushState(null, '', targetPath);
+              }
+            } else {
+              var desiredHash = '#' + targetRoute;
+              if (window.location.hash !== desiredHash) {
                 window.location.hash = desiredHash;
               }
             }
@@ -2391,7 +2419,12 @@
               var route = target.getAttribute('data-route');
               if (VALID_ROUTES[route]) {
                 event.preventDefault();
-                switchRoute(route, { updateHash: true, scrollTop: true });
+                var isRoot = target.getAttribute('data-root') === 'true';
+                switchRoute(route, {
+                  updateUrl: true,
+                  scrollTop: true,
+                  targetPath: isRoot ? '/' : ROUTE_PATHS[route]
+                });
                 return;
               }
             }
@@ -2403,9 +2436,22 @@
           mobileMenuBtn.addEventListener('click', toggleMobileMenu);
         }
 
+        window.addEventListener('popstate', function () {
+          var nextRoute = normalizeRoute(window.location.hash, window.location.pathname);
+          switchRoute(nextRoute, {
+            updateUrl: false,
+            scrollTop: true,
+            targetPath: window.location.pathname === '/' && nextRoute === 'download' ? '/' : ROUTE_PATHS[nextRoute]
+          });
+        });
+
         window.addEventListener('hashchange', function () {
-          var nextRoute = normalizeRoute(window.location.hash);
-          switchRoute(nextRoute, { updateHash: false, scrollTop: true });
+          var nextRoute = normalizeRoute(window.location.hash, window.location.pathname);
+          switchRoute(nextRoute, {
+            updateUrl: false,
+            scrollTop: true,
+            targetPath: ROUTE_PATHS[nextRoute]
+          });
         });
 
         var CONTACT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwyrJADuasZbxoE4n2fBKESR0u92lJPwtWUB9twL7x5p9dGAf4M5rZm_VDXOBoDZv5j/exec';
@@ -2594,10 +2640,14 @@
           });
         }
 
-        var initialRoute = normalizeRoute(window.location.hash);
-        if (!window.location.hash || window.location.hash.toLowerCase() === '#home') {
-          if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, '', '#download');
+        var initialRoute = normalizeRoute(window.location.hash, window.location.pathname);
+        var initialPath = window.location.pathname === '/' && initialRoute === 'download' && (!window.location.hash || window.location.hash.toLowerCase() === '#home')
+          ? '/'
+          : ROUTE_PATHS[initialRoute];
+        if (window.location.hash && window.location.hash.toLowerCase() === '#home') {
+          if (window.location.protocol !== 'file:' && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '/download');
+            initialPath = '/download';
           } else {
             window.location.hash = '#download';
           }
@@ -2610,7 +2660,11 @@
           });
         }
 
-        switchRoute(initialRoute, { updateHash: false, scrollTop: false });
+        switchRoute(initialRoute, {
+          updateUrl: false,
+          scrollTop: false,
+          targetPath: initialPath
+        });
       })();
       //]]>
     </script>
