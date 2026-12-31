@@ -1,0 +1,29 @@
+{
+  "name": "Sutra Save",
+  "short_name": "Sutra Save",
+  "description": "Save photo and video statuses in original HD quality, view 7-day status history, and send direct messages 100% privately on your device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF3E0",
+  "theme_color": "#1B5E3A",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

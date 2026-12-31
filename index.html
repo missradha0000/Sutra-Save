@@ -24,9 +24,25 @@
     <meta name="twitter:description" content="Save photo and video statuses in original HD quality, view 7-day status history, and send direct messages 100% privately on your device with Sutra Save." />
     <meta name="twitter:image" content="https://sutrasave.vercel.app/og-image.jpg" />
     <meta name="twitter:image:alt" content="Sutra Save – Private HD Status Saver &amp; On-Device Utility" />
+    <meta name="application-name" content="Sutra Save" />
+    <meta name="apple-mobile-web-app-title" content="Sutra Save" />
     <meta name="theme-color" content="#1B5E3A" />
     <meta name="monetag" content="4752b3d8c85a0c057fc26c3af4d3cadf" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='56' cy='64' r='42' fill='%231B5E3A'/%3E%3Cpath d='M38 43L61 57.5L38 72Z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M69 40V74M60.5 66.5L69 75L78.5 65.5M38 86H73.5Q81 86 81 79.5' fill='none' stroke='%23FFFFFF' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17.67 41.39A46.5 46.5 0 1 1 78.61 102.33A44.5 44.5 0 1 0 17.67 41.39Z' fill='%23F58220'/%3E%3Ccircle cx='89.5' cy='30.5' r='7.5' fill='%23F58220' stroke='%23FFFFFF' stroke-width='2.6'/%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Sutra Save",
+      "alternateName": ["SutraSave", "Sutra Save App", "sutrasave.vercel.app"],
+      "url": "https://sutrasave.vercel.app/"
+    }
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -2230,10 +2246,17 @@
         };
 
         var PAGE_TITLES = {
-          download: 'Sutra Save — Private HD Status Saver & Utility App',
-          privacy: 'Privacy Policy — Sutra Save',
-          terms: 'Terms & Conditions — Sutra Save',
-          contact: 'Contact Us — Sutra Save'
+          download: 'Sutra Save – Private HD Status Saver & Utility App',
+          privacy: 'Privacy Policy | Sutra Save',
+          terms: 'Terms & Conditions | Sutra Save',
+          contact: 'Contact Us | Sutra Save'
+        };
+
+        var PAGE_DESCRIPTIONS = {
+          download: 'Save photo and video statuses in original HD quality, view 7-day status history, and send direct messages 100% privately on your device with Sutra Save.',
+          privacy: 'Read the Sutra Save Privacy Policy to learn how our Android app keeps all photos, videos, status history, and chats 100% local and private on your device.',
+          terms: 'Review the Sutra Save Terms & Conditions covering personal non-commercial use, copyright responsibility, trademarks, and free access guidelines for users.',
+          contact: 'Contact the Sutra Save Team directly for app feedback, bug reports, language suggestions, privacy inquiries, or technical support via our secure contact form.'
         };
 
         var mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -2318,7 +2341,30 @@
             }
           }
 
-          document.title = PAGE_TITLES[targetRoute] || PAGE_TITLES.download;
+          var nextTitle = PAGE_TITLES[targetRoute] || PAGE_TITLES.download;
+          var nextDesc = PAGE_DESCRIPTIONS[targetRoute] || PAGE_DESCRIPTIONS.download;
+          document.title = nextTitle;
+
+          var metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc) {
+            metaDesc.setAttribute('content', nextDesc);
+          }
+          var ogTitle = document.querySelector('meta[property="og:title"]');
+          if (ogTitle) {
+            ogTitle.setAttribute('content', nextTitle);
+          }
+          var ogDesc = document.querySelector('meta[property="og:description"]');
+          if (ogDesc) {
+            ogDesc.setAttribute('content', nextDesc);
+          }
+          var twTitle = document.querySelector('meta[name="twitter:title"]');
+          if (twTitle) {
+            twTitle.setAttribute('content', nextTitle);
+          }
+          var twDesc = document.querySelector('meta[name="twitter:description"]');
+          if (twDesc) {
+            twDesc.setAttribute('content', nextDesc);
+          }
 
           if (opts.updateHash !== false) {
             var desiredHash = '#' + targetRoute;
