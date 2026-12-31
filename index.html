@@ -1382,6 +1382,276 @@
         }
       }
 
+      /* App Preview Showcase Slider */
+      .showcase-section {
+        margin: 8px auto 48px;
+      }
+
+      .showcase-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 24px;
+        max-width: 1000px;
+        margin: 0 auto 22px;
+      }
+
+      .showcase-title {
+        margin: 0;
+        font-size: 1.375rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+      }
+
+      .showcase-meta {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .showcase-shell {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 44px;
+      }
+
+      .showcase-viewport {
+        max-width: 290px;
+        margin: 0 auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding: 8px 0 18px;
+      }
+
+      .showcase-viewport::-webkit-scrollbar {
+        display: none;
+      }
+
+      .showcase-track {
+        display: flex;
+        align-items: stretch;
+        gap: 16px;
+      }
+
+      .showcase-card {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 290px;
+        padding: 0;
+        background-color: #FFFFFF;
+        border: 1px solid #EAE2CE;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(27, 59, 43, 0.12);
+        overflow: hidden;
+        scroll-snap-align: center;
+        cursor: zoom-in;
+        transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+      }
+
+      .showcase-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(27, 59, 43, 0.16);
+      }
+
+      .showcase-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .showcase-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-60%);
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border: 2px solid #FFFFFF;
+        border-radius: 50%;
+        background-color: #1B5E3A;
+        color: #FFFFFF;
+        font-size: 1.375rem;
+        font-weight: 600;
+        line-height: 1;
+        box-shadow: 0 6px 16px rgba(27, 94, 58, 0.28);
+        transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+      }
+
+      .showcase-arrow:hover:not(:disabled) {
+        background-color: var(--emerald-hover);
+        transform: translateY(-60%) scale(1.06);
+      }
+
+      .showcase-arrow:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .showcase-arrow-prev {
+        left: 0;
+      }
+
+      .showcase-arrow-next {
+        right: 0;
+      }
+
+      .showcase-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .showcase-dot {
+        width: 9px;
+        height: 9px;
+        padding: 0;
+        border: none;
+        border-radius: 999px;
+        background-color: #D9CEB4;
+        cursor: pointer;
+        transition: width 200ms var(--ease-out), background-color 200ms var(--ease-out);
+      }
+
+      .showcase-dot.is-active {
+        width: 24px;
+        background-color: #1B5E3A;
+      }
+
+      @media (min-width: 768px) {
+        .showcase-shell {
+          padding: 0 56px;
+        }
+        .showcase-viewport {
+          max-width: 100%;
+          scroll-snap-type: x proximity;
+        }
+        .showcase-track {
+          gap: 20px;
+        }
+        .showcase-card {
+          flex: 0 0 calc((100% - 40px) / 3);
+          max-width: none;
+          scroll-snap-align: start;
+        }
+        .showcase-arrow {
+          width: 44px;
+          height: 44px;
+          font-size: 1.5rem;
+        }
+      }
+
+      /* Screenshot Lightbox Modal */
+      .lightbox-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background-color: rgba(15, 36, 25, 0.86);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .lightbox-overlay.is-open {
+        display: flex;
+      }
+
+      .lightbox-stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 92vw;
+        max-height: 92vh;
+      }
+
+      .lightbox-img {
+        display: block;
+        max-width: 100%;
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        background-color: #FFFFFF;
+      }
+
+      .lightbox-caption {
+        margin-top: 12px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #FFFFFF;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .lightbox-close {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 1205;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 50%;
+        background-color: rgba(27, 94, 58, 0.92);
+        color: #FFFFFF;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .lightbox-nav {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1205;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 50%;
+        background-color: rgba(27, 94, 58, 0.92);
+        color: #FFFFFF;
+        font-size: 1.5rem;
+        line-height: 1;
+      }
+
+      .lightbox-prev {
+        left: 14px;
+      }
+
+      .lightbox-next {
+        right: 14px;
+      }
+
       /* Footer */
       .site-footer {
         border-top: 1px solid var(--border-subtle);
@@ -1650,6 +1920,60 @@
               </div>
             </aside>
           </div>
+
+          <!-- App Preview Showcase Slider -->
+          <section class="showcase-section" aria-labelledby="showcase-heading">
+            <div class="showcase-header">
+              <h2 id="showcase-heading" class="showcase-title">App Preview Showcase</h2>
+              <p class="showcase-meta">Tap any screen to zoom · Swipe or browse 8 features</p>
+            </div>
+
+            <div class="showcase-shell">
+              <button type="button" id="showcasePrevBtn" class="showcase-arrow showcase-arrow-prev" aria-label="Previous screenshot">&#8249;</button>
+
+              <div class="showcase-viewport" id="showcaseViewport" tabindex="0" aria-label="Sutra Save app screenshots carousel">
+                <div class="showcase-track" id="showcaseTrack">
+                  <button type="button" class="showcase-card" data-showcase-index="0" aria-label="Zoom Messages Status Save Instantly preview">
+                    <img src="/screenshots/screen-1-status-saver.jpg" alt="Sutra Save Messages Status — Save Instantly" loading="lazy" />
+                  </button>
+                  <button type="button" class="showcase-card" data-showcase-index="1" aria-label="Zoom Direct Chat Without Saving Number preview">
+                    <img src="/screenshots/screen-2-direct-chat.jpg" alt="Sutra Save Direct Chat — Without Saving Number" loading="lazy" />
+                  </button>
+                  <button type="button" class="showcase-card" data-showcase-index="2" aria-label="Zoom Last 7 Days Old Status Save preview">
+                    <img src="/screenshots/screen-3-7day-history.jpg" alt="Sutra Save Last 7 Days — Old Status Save" loading="lazy" />
+                  </button>
+                  <button type="button" class="showcase-card" data-showcase-index="3" aria-label="Zoom Saved Status All In One Place preview">
+                    <img src="/screenshots/screen-4-saved-status.jpg" alt="Sutra Save Saved Status — All In One Place" loading="lazy" />
+                  </button>
+                  <button type="button" class="showcase-card" data-showcase-index="4" aria-label="Zoom Ads Free Status Saver preview">
+                    <img src="/screenshots/screen-5-ads-free.jpg" alt="Sutra Save Ads Free — Status Saver" loading="lazy" />
+                  </button>
+                  <button type="button" class="showcase-card" data-showcase-index="5" aria-label="Zoom Text Repeater Repeat 10,000 Times preview">
+                    <img src="/screenshots/screen-6-text-repeater.jpg" alt="Sutra Save Text Repeater — Repeat 10,000 Times" loading="lazy" />
+                  </button>
+                  <button type="button" class="showcase-card" data-showcase-index="6" aria-label="Zoom Text to Emoji Art Maker preview">
+                    <img src="/screenshots/screen-7-text-to-emoji.jpg" alt="Sutra Save Text to Emoji — Emoji Art Maker" loading="lazy" />
+                  </button>
+                  <button type="button" class="showcase-card" data-showcase-index="7" aria-label="Zoom 25 Languages App Language preview">
+                    <img src="/screenshots/screen-8-25-languages.jpg" alt="Sutra Save 25 Languages — App Language" loading="lazy" />
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" id="showcaseNextBtn" class="showcase-arrow showcase-arrow-next" aria-label="Next screenshot">&#8250;</button>
+            </div>
+
+            <div class="showcase-dots" id="showcaseDots" role="tablist" aria-label="Screenshot slide indicators">
+              <button type="button" class="showcase-dot is-active" data-dot-index="0" aria-label="Screenshot 1" aria-selected="true"></button>
+              <button type="button" class="showcase-dot" data-dot-index="1" aria-label="Screenshot 2" aria-selected="false"></button>
+              <button type="button" class="showcase-dot" data-dot-index="2" aria-label="Screenshot 3" aria-selected="false"></button>
+              <button type="button" class="showcase-dot" data-dot-index="3" aria-label="Screenshot 4" aria-selected="false"></button>
+              <button type="button" class="showcase-dot" data-dot-index="4" aria-label="Screenshot 5" aria-selected="false"></button>
+              <button type="button" class="showcase-dot" data-dot-index="5" aria-label="Screenshot 6" aria-selected="false"></button>
+              <button type="button" class="showcase-dot" data-dot-index="6" aria-label="Screenshot 7" aria-selected="false"></button>
+              <button type="button" class="showcase-dot" data-dot-index="7" aria-label="Screenshot 8" aria-selected="false"></button>
+            </div>
+          </section>
 
           <div class="features-section">
             <div class="features-divider" aria-hidden="true"></div>
@@ -2660,6 +2984,168 @@
           });
         }
 
+        // App Preview Showcase Carousel & Lightbox
+        var showcaseViewport = document.getElementById('showcaseViewport');
+        var showcasePrevBtn = document.getElementById('showcasePrevBtn');
+        var showcaseNextBtn = document.getElementById('showcaseNextBtn');
+        var showcaseCards = document.querySelectorAll('.showcase-card');
+        var showcaseDots = document.querySelectorAll('.showcase-dot');
+        var lightboxOverlay = document.getElementById('showcaseLightbox');
+        var lightboxImg = document.getElementById('lightboxImg');
+        var lightboxCaption = document.getElementById('lightboxCaption');
+        var lightboxClose = document.getElementById('lightboxClose');
+        var lightboxPrev = document.getElementById('lightboxPrev');
+        var lightboxNext = document.getElementById('lightboxNext');
+        var activeShowcaseIdx = 0;
+        var activeLightboxIdx = 0;
+
+        function getShowcaseStep() {
+          if (!showcaseCards.length) {
+            return 300;
+          }
+          var gap = window.innerWidth >= 768 ? 20 : 16;
+          return showcaseCards[0].getBoundingClientRect().width + gap;
+        }
+
+        function updateShowcaseDots(idx) {
+          activeShowcaseIdx = idx;
+          for (var d = 0; d < showcaseDots.length; d++) {
+            var isDotActive = d === idx;
+            showcaseDots[d].classList.toggle('is-active', isDotActive);
+            showcaseDots[d].setAttribute('aria-selected', isDotActive ? 'true' : 'false');
+          }
+          if (showcaseViewport && showcasePrevBtn && showcaseNextBtn) {
+            var maxScroll = Math.max(0, showcaseViewport.scrollWidth - showcaseViewport.clientWidth - 4);
+            showcasePrevBtn.disabled = showcaseViewport.scrollLeft <= 4;
+            showcaseNextBtn.disabled = showcaseViewport.scrollLeft >= maxScroll;
+          }
+        }
+
+        function scrollShowcaseTo(idx) {
+          if (!showcaseViewport || !showcaseCards.length) {
+            return;
+          }
+          var clamped = Math.max(0, Math.min(showcaseCards.length - 1, idx));
+          var step = getShowcaseStep();
+          showcaseViewport.scrollTo({ left: clamped * step, behavior: 'smooth' });
+          updateShowcaseDots(clamped);
+        }
+
+        if (showcaseViewport) {
+          var scrollSyncTimer = null;
+          showcaseViewport.addEventListener('scroll', function () {
+            if (scrollSyncTimer) {
+              window.clearTimeout(scrollSyncTimer);
+            }
+            scrollSyncTimer = window.setTimeout(function () {
+              var step = getShowcaseStep();
+              var idx = step > 0 ? Math.round(showcaseViewport.scrollLeft / step) : 0;
+              idx = Math.max(0, Math.min(showcaseCards.length - 1, idx));
+              updateShowcaseDots(idx);
+            }, 60);
+          });
+          window.addEventListener('resize', function () {
+            updateShowcaseDots(activeShowcaseIdx);
+          });
+          updateShowcaseDots(0);
+        }
+
+        if (showcasePrevBtn) {
+          showcasePrevBtn.addEventListener('click', function () {
+            if (!showcaseViewport) {
+              return;
+            }
+            var step = getShowcaseStep();
+            showcaseViewport.scrollBy({ left: -step, behavior: 'smooth' });
+          });
+        }
+
+        if (showcaseNextBtn) {
+          showcaseNextBtn.addEventListener('click', function () {
+            if (!showcaseViewport) {
+              return;
+            }
+            var step = getShowcaseStep();
+            showcaseViewport.scrollBy({ left: step, behavior: 'smooth' });
+          });
+        }
+
+        for (var di = 0; di < showcaseDots.length; di++) {
+          showcaseDots[di].addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-dot-index') || '0', 10);
+            scrollShowcaseTo(idx);
+          });
+        }
+
+        function openLightbox(idx) {
+          if (!lightboxOverlay || !lightboxImg || !showcaseCards.length) {
+            return;
+          }
+          activeLightboxIdx = (idx + showcaseCards.length) % showcaseCards.length;
+          var cardImg = showcaseCards[activeLightboxIdx].querySelector('img');
+          if (cardImg) {
+            lightboxImg.setAttribute('src', cardImg.getAttribute('src') || '');
+            lightboxImg.setAttribute('alt', cardImg.getAttribute('alt') || '');
+            if (lightboxCaption) {
+              lightboxCaption.textContent = (activeLightboxIdx + 1) + ' / ' + showcaseCards.length + ' · ' + (cardImg.getAttribute('alt') || '');
+            }
+          }
+          lightboxOverlay.classList.add('is-open');
+          lightboxOverlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          if (!lightboxOverlay) {
+            return;
+          }
+          lightboxOverlay.classList.remove('is-open');
+          lightboxOverlay.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+
+        for (var ci = 0; ci < showcaseCards.length; ci++) {
+          showcaseCards[ci].addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-showcase-index') || '0', 10);
+            openLightbox(idx);
+          });
+        }
+
+        if (lightboxClose) {
+          lightboxClose.addEventListener('click', closeLightbox);
+        }
+        if (lightboxPrev) {
+          lightboxPrev.addEventListener('click', function (e) {
+            e.stopPropagation();
+            openLightbox(activeLightboxIdx - 1);
+          });
+        }
+        if (lightboxNext) {
+          lightboxNext.addEventListener('click', function (e) {
+            e.stopPropagation();
+            openLightbox(activeLightboxIdx + 1);
+          });
+        }
+        if (lightboxOverlay) {
+          lightboxOverlay.addEventListener('click', function (e) {
+            if (e.target === lightboxOverlay) {
+              closeLightbox();
+            }
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (!lightboxOverlay || !lightboxOverlay.classList.contains('is-open')) {
+            return;
+          }
+          if (e.key === 'Escape') {
+            closeLightbox();
+          } else if (e.key === 'ArrowLeft') {
+            openLightbox(activeLightboxIdx - 1);
+          } else if (e.key === 'ArrowRight') {
+            openLightbox(activeLightboxIdx + 1);
+          }
+        });
+
         switchRoute(initialRoute, {
           updateUrl: false,
           scrollTop: false,
@@ -2668,6 +3154,17 @@
       })();
       //]]>
     </script>
+
+    <!-- Screenshot Lightbox Modal -->
+    <div id="showcaseLightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="App screenshot preview">
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close preview">&#10005;</button>
+      <button type="button" id="lightboxPrev" class="lightbox-nav lightbox-prev" aria-label="Previous preview">&#8249;</button>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+      </div>
+      <button type="button" id="lightboxNext" class="lightbox-nav lightbox-next" aria-label="Next preview">&#8250;</button>
+    </div>
 
     <!-- Bottom Sticky Dismissible Banner Bar -->
     <aside id="stickyAdBar" class="sticky-ad-bar" aria-label="Advertisement">
