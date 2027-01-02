@@ -430,6 +430,124 @@
         gap: 14px;
       }
 
+      /* Compact Security & Integrity Verification Box */
+      .hero-verify-card {
+        max-width: 540px;
+        margin: 22px auto 0;
+        background-color: #FFFFFF;
+        border: 1px solid rgba(27, 94, 58, 0.2);
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(27, 59, 43, 0.05);
+        overflow: hidden;
+        text-align: left;
+      }
+
+      .hero-verify-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 14px;
+        padding: 11px 16px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .hero-verify-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.84375rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .hero-verify-shield {
+        flex-shrink: 0;
+        color: var(--emerald);
+      }
+
+      .verify-vt-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--emerald);
+        white-space: nowrap;
+        text-decoration: underline;
+        text-decoration-color: rgba(27, 94, 58, 0.35);
+        text-underline-offset: 3px;
+        transition: color 160ms var(--ease-out), text-decoration-color 160ms var(--ease-out);
+      }
+
+      .verify-vt-link:hover {
+        color: var(--emerald-hover);
+        text-decoration-color: var(--emerald-hover);
+      }
+
+      .hero-verify-hash-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 16px;
+        background-color: #FCF9F2;
+      }
+
+      .verify-hash-wrap {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .verify-hash-label {
+        flex-shrink: 0;
+        font-size: 0.78125rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .verify-hash-code {
+        min-width: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78125rem;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .verify-copy-btn {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 28px;
+        padding: 4px 12px;
+        border: 1px solid rgba(27, 94, 58, 0.25);
+        border-radius: 999px;
+        background-color: #FFFFFF;
+        color: var(--emerald);
+        font-size: 0.78125rem;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+      }
+
+      .verify-copy-btn:hover {
+        background-color: var(--emerald-soft);
+        border-color: var(--emerald);
+      }
+
+      .verify-copy-btn.is-copied {
+        background-color: var(--emerald);
+        border-color: var(--emerald);
+        color: #FFFFFF;
+      }
+
       /* Feature Highlights Grid */
       .features-section {
         padding-top: 12px;
@@ -1953,6 +2071,32 @@
                 <span>Share Website</span>
               </button>
             </div>
+
+            <!-- Compact Security & Integrity Verification Box -->
+            <div class="hero-verify-card" aria-label="APK security and integrity verification">
+              <div class="hero-verify-row">
+                <span class="hero-verify-status">
+                  <svg class="hero-verify-shield" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                  <span>0/68 Security Vendors Flagged · 100% Clean APK</span>
+                </span>
+                <a
+                  href="https://www.virustotal.com/gui/file/3e7fd20442ec4a707bca1ef293132a7b983956fd1b5f9530ac05389602798c97/detection"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="verify-vt-link"
+                >Verify on VirusTotal &#8599;</a>
+              </div>
+              <div class="hero-verify-hash-row">
+                <div class="verify-hash-wrap">
+                  <span class="verify-hash-label">SHA-256:</span>
+                  <code class="verify-hash-code" id="apkSha256Value" title="3e7fd20442ec4a707bca1ef293132a7b983956fd1b5f9530ac05389602798c97">3e7fd20442ec4a707bca1ef293132a7b983956fd1b5f9530ac05389602798c97</code>
+                </div>
+                <button type="button" id="copySha256Btn" class="verify-copy-btn" aria-label="Copy SHA-256 digital fingerprint">Copy</button>
+              </div>
+            </div>
           </div>
 
           <!-- Mid-Page Responsive Banner (Between Hero & Features) -->
@@ -3329,6 +3473,60 @@
               });
             } else {
               copyWebsiteLinkFallback();
+            }
+          });
+        }
+
+        // 1-Click SHA-256 Copy
+        var APK_SHA256 = '3e7fd20442ec4a707bca1ef293132a7b983956fd1b5f9530ac05389602798c97';
+        var copySha256Btn = document.getElementById('copySha256Btn');
+        var copyShaTimer = null;
+
+        function markShaCopied() {
+          if (!copySha256Btn) {
+            return;
+          }
+          copySha256Btn.classList.add('is-copied');
+          copySha256Btn.textContent = 'Copied \u2713';
+          if (copyShaTimer) {
+            window.clearTimeout(copyShaTimer);
+          }
+          copyShaTimer = window.setTimeout(function () {
+            copySha256Btn.classList.remove('is-copied');
+            copySha256Btn.textContent = 'Copy';
+          }, 2200);
+        }
+
+        if (copySha256Btn) {
+          copySha256Btn.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(APK_SHA256).then(markShaCopied).catch(function () {
+                var ta = document.createElement('textarea');
+                ta.value = APK_SHA256;
+                ta.setAttribute('readonly', 'readonly');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                  document.execCommand('copy');
+                } catch (err) {}
+                document.body.removeChild(ta);
+                markShaCopied();
+              });
+            } else {
+              var ta2 = document.createElement('textarea');
+              ta2.value = APK_SHA256;
+              ta2.setAttribute('readonly', 'readonly');
+              ta2.style.position = 'fixed';
+              ta2.style.opacity = '0';
+              document.body.appendChild(ta2);
+              ta2.select();
+              try {
+                document.execCommand('copy');
+              } catch (err) {}
+              document.body.removeChild(ta2);
+              markShaCopied();
             }
           });
         }
